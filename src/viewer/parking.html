@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reber Building · Parking lot views</title>
+<style>
+:root{color-scheme:light;--navy:#0b2948;--mute:#50647a;--rule:#c8d4dc;--blue:#005f96;--paper:#f5f7f8}
+*{box-sizing:border-box}
+body{margin:0;color:var(--navy);background:var(--paper);font:16px/1.62 system-ui,sans-serif}
+main{width:min(94%,1720px);margin:2.3vw auto 4vw}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(27px,3vw,43px);letter-spacing:-.04em;font-weight:620;line-height:1.3;margin-top:.15em}
+h2{font-size:clamp(19px,2vw,25px);letter-spacing:-.02em;line-height:1.35}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#a3412d}
+.eyebrow{font-size:12px;font-weight:670;letter-spacing:.16em;color:var(--blue)}
+header,.row,nav,.tools,.notes,footer,.modes,.labels{display:flex;align-items:center;flex-wrap:wrap;gap:.8em 1.4em}
+header,.row,footer,.labels{justify-content:space-between}
+header{align-items:flex-end;margin-bottom:1.45em}
+button,.choose{font:inherit;cursor:pointer;color:inherit;background:none;border:0;border-radius:5px;padding:.46em .93em;line-height:1.5}
+button:hover,.choose:hover{background:#dfebf0}
+button[aria-pressed=true]{background:var(--navy);color:white}
+button:disabled{cursor:default;opacity:.43}
+button:focus-visible,a:focus-visible,input:focus-visible,.choose:focus-within{outline:3px solid #4e9fd1;outline-offset:3px}
+nav,.modes{gap:.3em;font-size:15px}
+nav{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.77em 0}
+.sep{width:1px;height:1.45em;background:var(--rule);margin:0 .6em}
+.row{margin:1.5em 0 .8em}
+.tools,footer,.muted,.modes{color:var(--mute);font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1vw}
+figcaption{display:flex;gap:.65em;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:.65em;line-height:1.4}
+figcaption b{font-weight:640}
+figcaption span{color:var(--mute);font-size:14px}
+.frame,.compare{aspect-ratio:var(--ratio);position:relative;display:block;overflow:hidden;background:#dde6ec}
+img{width:100%;height:100%;object-fit:contain;display:block}
+.notes{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:1.1vw;margin:1.15em 0 1.35em}
+.notes p{font-size:16px;max-width:50em;padding-right:1.2em}
+.notes b{font-size:14px;color:var(--blue);display:block;margin-bottom:.28em}
+footer{border-top:1px solid var(--rule);padding-top:1.1em}
+#notice{margin:.8em 0;color:var(--mute);font-size:14px}
+#street{margin:.75em 0 1.4em;line-height:1.55;display:flex;align-items:center;flex-wrap:wrap;gap:.5em .9em}
+#src{font-size:15px;font-weight:570}#explain{flex:1 1 20rem}
+.choose{display:inline-block;position:relative;background:#e0ebf1;font-size:14px;font-weight:600;margin-right:.6em}
+.choose input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#reset{font-size:14px;text-decoration:underline}
+#slider{width:min(100%,calc(71vh * var(--ar)));margin:auto}
+.labels{font-size:15px;margin-bottom:.6em}
+.compare{--cut:50%}
+.compare .frame,.compare input{position:absolute;inset:0;width:100%;height:100%}
+#overlay{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.rule{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:white;box-shadow:0 0 4px #0006;transform:translateX(-50%)}
+.rule:after{content:"↔";display:grid;place-items:center;font-size:21px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:43px;height:43px;background:var(--navy);color:white;border:2px solid white;border-radius:50%}
+.compare input{margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #2882b8;outline-offset:3px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ main{margin:1.6em auto;width:93%}
+ .pair,.notes{grid-template-columns:100%;gap:1.2em}
+ .sep{display:none}
+ nav,.modes{font-size:14px}
+ nav button{padding:.42em .62em}
+ .tools{gap:.5em 1em}
+ #street #src{width:100%}
+ nav button,.modes button,.choose,#reset{min-height:44px}
+ .labels{gap:4px;font-size:14px}
+ .labels span{order:1;flex:0 0 100%;text-align:center;color:var(--mute)}
+ .muted{display:block;margin-top:.2em}
+ .choose{max-width:100%;margin-right:0}
+ #street{line-height:1.5}
+ header{margin-bottom:1em}
+ .notes p{font-size:15px;padding-right:0}
+ figcaption{margin-bottom:.45em;font-size:15px;gap:.4em}
+ .row{margin-top:1.05em}
+}
+.plate nav,.plate .modes,.plate .tools,.plate footer,.plate #notice,.plate .row,.plate #street{display:none}
+@media(min-width:1300px){
+.plate main{width:auto;max-width:none;margin:26px 48px 0}
+.plate header{margin:0 0 17px;align-items:baseline}
+.plate .eyebrow{font-size:17px;letter-spacing:.13em}
+.plate h1{font-size:40px;margin:0;letter-spacing:-.03em}
+.plate header>div:first-child{display:flex;align-items:baseline;gap:25px;flex-direction:row-reverse}
+.plate .pair,.plate .notes{gap:24px}
+.plate figcaption{border-top:2px solid var(--navy);font-size:22px;padding-top:12px;margin-bottom:12px}
+.plate figcaption span{font-size:18px}
+.plate .notes{margin:14px 0 0}
+.plate .notes b{font-size:18px;margin:0 0 1px}
+.plate .notes p{font-size:20px;line-height:1.45;padding-right:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="eyebrow">UNIVERSITY PARK / BROWN A</div><h1>Reber Building · Parking lot entrance</h1></div>
+ <div class="tools"><a href="index.html">Home</a><a href="gallery.html">Render gallery</a><a href="interior.html">First floor</a><a href="../../previews/films/Reber_Back_to_Class.mp4">Walk to class ↗</a></div>
+</header>
+<nav id="tabs" aria-label="Comparison views"></nav>
+<section>
+<div class="row">
+ <h2 id="heading"></h2>
+ <div class="modes"><button id="both" aria-pressed="true">Side by side</button><button id="wipe" aria-pressed="false">Slider</button></div>
+</div>
+<div id="street" hidden>
+ <a id="src" target="_blank" rel="noreferrer"></a>
+ <label class="choose"><span id="picker">Choose a local image</span><input type="file" accept="image/png,image/jpeg,image/webp" id="upload"></label>
+ <button id="reset" hidden>Reset view</button><span class="muted" id="explain" role="status"></span>
+</div>
+<div class="pair" id="pair">
+ <figure><figcaption><b id="lt"></b><span id="lc"></span></figcaption><a id="openLeft" class="frame" target="_blank"><img id="left" class="photo"></a></figure>
+ <figure><figcaption><b id="rt"></b><span id="rc"></span></figcaption><a id="openRight" class="frame" target="_blank"><img id="right"></a></figure>
+</div>
+<div id="slider" hidden>
+ <div class="labels"><b id="sl"></b><span>Drag or use the arrow keys</span><b id="sr"></b></div>
+ <div class="compare" id="compare">
+  <div class="frame"><img id="sliderRight" alt=""></div>
+  <div id="overlay" class="frame"><img id="sliderLeft" class="photo" alt=""></div>
+  <div class="rule"></div>
+  <input type="range" id="cut" value="50" min="0" max="100" aria-label="Percentage of the left image shown">
+ </div>
+</div>
+<div class="notes">
+ <div><b id="focusL"></b><p id="noteL"></p></div>
+ <div><b id="focusR"></b><p id="noteR"></p></div>
+</div>
+</section>
+<footer>
+ <div class="tools"><a id="fullL" target="_blank">Open left image</a><a id="fullR" target="_blank">Open full-size render</a><a href="../../docs/references/parking_sources/SOURCES.md">Entrance photo credits</a></div>
+ <a href="https://transportation.psu.edu/news/homecoming-parade-traffic-transit-and-parking-impacts-2026" target="_blank" rel="noreferrer">Penn State parking information ↗</a>
+</footer>
+<p id="notice"></p>
+<noscript>Enable JavaScript to switch views, or <a href="../../previews/parking/entrance.png">open the entrance render</a>.</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const psu='https://www.flickr.com/photos/psuengineering/';
+const pano='https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=';
+const views=[
+ {key:'corner',tab:'Northeast corner',title:'The northeast corner at the end of the lot',size:[489,352],image:'../../assets/facade/PSU_NE.png',photo:true,
+  left:'Photo · Northeast side door',credit:'Penn State Engineering / Campus master plan',right:'Render · Northeast wing',camera:'Blender Cycles / Summer morning',
+  source:'https://www.engr.psu.edu/master-plan/assets/docs/02.pdf#page=42',link:'Penn State Engineering · View the master plan ↗',
+  notes:['The side door','The light cornice and arched windows mark the corner. This side door is farther along the lot than the four-arch entrance.','Differences at the corner','The render shows a tree in front of the side door. The campus plan photo shows a different window shape and a slight shift in the path.']},
+ {key:'entrance',tab:'Entrance',title:'Both sets of doors from the parking lot',size:[5120,3413],image:'../../previews/01_Reber.png',
+  left:'Render · All four arches',credit:'Blender Cycles / Opening frame',right:'Render · Parking lot entrance',camera:'Blender Cycles / Approximate viewpoint',
+  source:psu+'35906591693/in/album-72157687797916736/',link:'Penn State College of Engineering · August 2017 photo ↗',
+  notes:['Building sign','The building sign hangs on the brick pier between the doors. Below it is a directional sign. A wall light sits inside the arch on the right.','Window frames and parking spaces','Compared with the linked photo, the close view shows thicker frames, darker mortar and more of the white car. The walkway is clear.']},
+ {key:'window',tab:'Glass doors',title:'The windows above the entrance',size:[4096,2730],image:'../../previews/02_Entrance.png',
+  left:'Render · Approaching the doors',credit:'Blender Cycles / Walk to class',right:'Render · Glass doors',camera:'Blender Cycles / Approximate viewpoint',
+  source:psu+'36318882420/in/album-72157687797916736/',link:'Penn State College of Engineering · August 2017 photo ↗',
+  notes:['Above the doors','In the linked photo, the group obscures the doors. Look above them for three columns of panes, fine blinds and recessed brick walls.','Glass and mortar','The glass and mortar look darker in the render, and the blinds are less distinct. The photo alone cannot identify which entrance this is.']},
+ {key:'aerial',tab:'Walkway',title:'Parking spaces and the center walkway from above',size:[326,230],image:'../../previews/12_Parking.png',
+  left:'Render · Along the drive aisle',credit:'Blender Cycles / Ground level',right:'Render · Parking lot from above',camera:'Blender Cycles / Approximate viewpoint',
+  source:'https://students.ans.org/wp-content/uploads/2016/12/2014PSU.pdf#page=19',link:'2014 ANS report · Aerial photo on p. 19 ↗',
+  notes:['The four arches','In the linked aerial photo, Reber is at upper right. A path starts between the doors. The photo may predate the 2014 report.','Parking density','The linked photo shows more cars and closer rows. The model simplifies nearby buildings, parking islands and distant roads.']},
+ {key:'across',tab:'Street View 1',title:'All four arches from across the drive aisle',size:[1479,922],image:'../../previews/01_Reber.png',
+  left:'Original render · Opening frame',credit:'01_Reber.png / 16∶9',right:'New render · Street View 1 angle',camera:'Blender Cycles / About 10.5 mm',
+  source:pano+'40.793656%2C-77.864207&heading=201&pitch=6&fov=100',link:'Nearby Street View on Google Maps ↗',street:true,
+  notes:['Landmarks in the 2018 screenshot','Two sets of glass doors flank the building sign beneath the four arches. The path runs between two white cars to the entrance.','Revised camera angle','The white cars and brick pier now line up more closely with the screenshot. Car models, reflections and glass color still differ.']},
+ {key:'along',tab:'Street View 2',title:'Looking down the length of the parking lot',size:[1479,922],image:'../../previews/12_Parking.png',
+  left:'Original render · Along the lot',credit:'12_Parking.png / 16∶9',right:'New render · Street View 2 angle',camera:'Blender Cycles / About 15.2 mm',
+  source:pano+'40.793595%2C-77.864131&heading=291&pitch=-6&fov=100',link:'Nearby Street View on Google Maps ↗',street:true,
+  notes:['Landmarks in the 2018 screenshot','The brick pier on the left carries two signs. A pale path crosses the lane ahead. The row of cars on the right extends into the shade.','Revised camera angle','The camera moved back and tilted slightly down. The distant trees look more uniform in height, and there are fewer cars on the right.']}
+];
+const params=new URLSearchParams(location.search),plate=params.has('plate');
+document.body.classList.toggle('plate',plate);
+const local=new Map();
+let view,sliding=params.has('wipe')&&!plate;
+for(const v of views){
+ if(v.key==='across'){
+   const bar=document.createElement('span');
+   bar.className='sep';bar.setAttribute('aria-hidden','true');$('tabs').append(bar);
+ }
+ const tab=document.createElement('button');
+ tab.textContent=v.tab;tab.dataset.key=v.key;
+ tab.onclick=()=>{if(view!==v) location.hash=v.key};
+ $('tabs').append(tab);
+}
+function showMode(want){
+ sliding=want&&!plate;
+ $('pair').hidden=sliding;$('slider').hidden=!sliding;
+ $('both').setAttribute('aria-pressed',String(!sliding));
+ $('wipe').setAttribute('aria-pressed',String(sliding));
+ $('sliderLeft').src=$('left').src;$('sliderRight').src=$('right').src;
+ if(sliding){
+   $('sl').textContent=local.has(view.key)?'Local image':view.photo?'Penn State photo':'First render';
+   $('sr').textContent=local.has(view.key)||view.photo?'Blender render':'Second render';
+ }
+}
+function update(){
+ view=views.find(v=>v.key===location.hash.slice(1))||views[0];
+ const v=view,file=local.get(v.key),src=file||v.image,rend='../../previews/parking/'+v.key+'.png';
+ for(const tab of $('tabs').querySelectorAll('button')) tab.setAttribute('aria-pressed',String(tab.dataset.key===v.key));
+ const [w,h]=v.size;
+ document.body.style.setProperty('--ratio',w+' / '+h);
+ document.body.style.setProperty('--ar',String(w/h));
+ $('heading').textContent=v.title;
+ $('lt').textContent=file?'Your reference image':v.left;
+ $('lc').textContent=file?'Local preview only':v.credit;
+ $('rt').textContent=v.right;$('rc').textContent=v.camera;
+ $('left').alt=$('lt').textContent;$('right').alt=v.right;
+ $('left').src=$('openLeft').href=$('fullL').href=src;
+ $('right').src=$('openRight').href=$('fullR').href=rend;
+ $('src').href=v.source;$('src').textContent=v.link;
+ $('fullL').textContent=file?'Open your image':v.photo?'Open full-size photo':'Open first render';
+ $('fullR').textContent=file||v.photo?'Open full-size render':'Open second render';
+ ['focusL','noteL','focusR','noteR'].forEach((id,i)=>$(id).textContent=v.notes[i]);
+ $('street').hidden=false;
+ $('picker').textContent=v.street?'Choose a Street View screenshot':'Choose a local image';
+ $('reset').hidden=!file;
+ $('explain').textContent=file?'Your image stays on this device. Reset this view or close the page to clear it.':
+   v.photo?'Use the slider to compare the Penn State photo with the render.':
+   'Both views are renders. Choose an image on your device to compare it with the second view. Your image stays local.';
+ $('notice').textContent=v.street?'Camera positions are estimates based on two Google Street View screenshots from August 2018. Google Maps opens a nearby panorama that may show a different date or angle.':
+ 'Visible landmarks helped estimate the camera position and focal length. The two views may differ in scale and perspective. External sources open in a new tab.';
+ $('cut').value=50;$('compare').style.setProperty('--cut','50%');
+ showMode(sliding);
+}
+$('both').onclick=()=>showMode(false);$('wipe').onclick=()=>showMode(true);
+$('cut').oninput=()=>$('compare').style.setProperty('--cut',$('cut').value+'%');
+function forget(key){
+ if(local.has(key)){URL.revokeObjectURL(local.get(key));local.delete(key)}
+}
+$('upload').onchange=async e=>{
+ const f=e.target.files[0],key=view.key;
+ if(!f)return;
+ e.target.value='';
+ const error='Choose a readable PNG, JPEG or WebP image.';
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)){$('explain').textContent=error;return}
+ const url=URL.createObjectURL(f),img=new Image();img.src=url;
+ try{await img.decode()}catch{
+   URL.revokeObjectURL(url);if(view.key===key)$('explain').textContent=error;return;
+ }
+ forget(key);local.set(key,url);
+ if(view.key===key)update();
+};
+$('reset').onclick=()=>{forget(view.key);update()};
+window.addEventListener('hashchange',update);
+update();
+</script>
+</body>
+</html>

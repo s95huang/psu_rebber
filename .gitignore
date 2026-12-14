@@ -1,0 +1,61 @@
+# Local editors and operating systems
+.vscode/
+.idea/
+.vs/
+*.code-workspace
+*.sw[op]
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python, virtual environments and tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+
+# Blender autosaves, working files and simulation data
+*.blend[0-9]*
+*.blend@
+*.blend.tmp
+*.bphys
+blendcache_*/
+*_edit.blend
+/renders/
+**/frames/
+**/review_frames/
+**/tour_frames/
+**/season_frames/
+**/renders/
+*.exr
+*.log
+*.tmp
+
+# Distribution packages and other generated output
+/release/
+/build/
+/dist/
+*.zip
+*.tar.gz
+*.7z
+*.sha256
+
+# The packed master and supporting reference files are local distribution inputs.
+/blender/*.blend
+/assets/
+./release/v1.0.0-rc.1/SHA256SUMS.txt

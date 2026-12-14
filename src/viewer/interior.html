@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reber Building · First floor of Reber Building</title>
+<style>
+:root{color-scheme:dark;--ink:#eff4f8;--accent:#95d6ff;--line:#304052;--muted:#afc1d1;--surface:#101c2a}
+*{box-sizing:border-box}
+body{margin:auto;background:#0c131e;color:var(--ink);font:15px/1.7 system-ui,sans-serif}
+main{width:min(93%,1550px);margin:2.6vw auto 6vw}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(26px,3.4vw,44px);font-weight:540;letter-spacing:-.036em;line-height:1.3;margin-top:.18em}
+small{letter-spacing:.17em;font-size:11px;color:var(--accent)}
+header,nav,figcaption,footer,.legend,.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,figcaption,footer,.legend{justify-content:space-between}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+nav{gap:6px;border-top:1px solid var(--line);margin-top:22px;padding-top:17px}
+button{font:inherit;cursor:pointer;padding:.48em .94em;background:transparent;border:1px solid transparent;border-radius:6px;color:var(--muted)}
+button:hover{background:#1a2939}button[aria-current=true]{color:#fff;background:#203a55;border-color:#395e7e}
+button:focus-visible,a:focus-visible,.choose:focus-within{outline:2px solid var(--accent);outline-offset:4px}
+h2{font-weight:590;font-size:clamp(18px,2vw,26px)}h3{font-size:17px;font-weight:550}
+p{color:var(--muted);max-width:68em}#explain{margin:7px 0 18px;max-width:77em}#feature{margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+figure a:first-child{background:#080d14;display:block;overflow:hidden;border-radius:5px}
+img{display:block;width:100%;object-fit:contain;aspect-ratio:1.59;max-height:49vh}
+figcaption{padding:9px 0;font-size:14px;gap:6px;color:#c1cedb}
+figcaption span:first-child{color:var(--ink)}
+#refcap{color:#f3ca90}
+#rendercap{color:var(--accent)}
+.legend{align-items:baseline}.legend>a{font-size:14px}
+#thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:18px;margin-top:16px}
+@media(min-width:1270px){#thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#references{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:16px;margin-top:16px}
+#references a{display:flex;flex-direction:column;justify-content:space-between;padding:.8em 1em;border-radius:6px;background:var(--surface);border:1px solid var(--line);line-height:1.5}
+#references span{display:block;margin-top:.5em;color:var(--muted);font-size:13px}
+#references a:hover{border-color:var(--accent);text-decoration:none}
+#chooser{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:10px;color:var(--muted);font-size:14px}
+.choose{position:relative;padding:.55em .9em;border-radius:6px;background:#203a55;color:white;cursor:pointer}
+.choose:hover{background:#294f72}
+.choose input{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+#reset{text-decoration:underline}
+#status{flex:1 1 20em}
+#feature.renderPair #refcap{color:var(--accent)}
+.renderPair img{aspect-ratio:16/9}
+[hidden]{display:none!important}
+#thumbs img{aspect-ratio:1.6}#thumbs figcaption{font-size:13px}#thumbs img:hover{filter:brightness(1.11)}
+section+section,footer{border-top:1px solid var(--line);margin-top:29px;padding-top:24px}
+footer{font-size:13px;color:var(--muted)}.tools{gap:1.4em}
+@media(max-width:750px){main{margin:22px auto 42px}.grid{grid-template-columns:1fr;gap:8px}img{max-height:none;aspect-ratio:auto}nav{gap:2px}button{font-size:14px;padding:.42em .59em}figcaption{font-size:13px}#thumbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#thumbs figcaption{display:block}.legend{gap:5px}.tools{gap:6px 16px}h2{line-height:1.35}#thumbs figcaption{line-height:1.45}#thumbs figcaption a{display:block;margin-top:3px}nav button{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>UNIVERSITY PARK / REBER BUILDING</small><h1>First-floor interiors</h1></div>
+<div class="tools"><a href="index.html">Home</a><a href="gallery.html">Render gallery</a><a href="parking.html">Parking lot entrance</a><a href="../../previews/films/Reber_Back_to_Class.mp4">Walk to class ↗</a></div></header>
+<nav aria-label="First-floor locations"></nav>
+<section id="feature" aria-live="polite">
+<div class="legend"><h2 id="place"></h2><a id="credit" target="_blank" rel="noopener">Photo source ↗</a></div>
+<p id="explain"></p>
+<div class="grid">
+<figure><a id="orig" target="_blank"><img id="photo" alt=""></a><figcaption><span id="refcap"></span><a id="other" target="_blank"></a></figcaption></figure>
+<figure><a id="high" target="_blank"><img id="shot" alt=""></a><figcaption><span id="rendercap"></span><a id="cinema"></a></figcaption></figure>
+</div>
+<div id="chooser">
+ <label class="choose">Choose a local image<input type="file" id="upload" accept="image/png,image/jpeg,image/webp"></label>
+ <button id="reset" hidden>Reset view</button><span id="status" role="status"></span>
+</div>
+</section>
+<section>
+ <h2>Penn State photos and floor plan</h2>
+ <p>Open an image for the full-size view or follow its source link to Penn State.</p>
+ <div id="thumbs"></div>
+</section>
+<section>
+ <h2>More reference material</h2>
+ <p>These links open the original photo collections, conference materials and building plans in a new tab.</p>
+ <div id="references"></div>
+</section>
+<footer>
+ <span>Photos belong to their photographers and publishers. All renders come from the local Blender project.</span>
+ <div class="tools"><a href="../../docs/references/photographs/SOURCES.md">College photo credits</a><a href="../../docs/references/class_photos/README.md">Room 135 documentation</a><a href="../../docs/references/facade/README.md">Other sources</a></div>
+</footer>
+<noscript>Enable JavaScript to switch views, or <a href="../../previews/11_Computer_Lab.png">open the Lab 119 render</a>.</noscript>
+</main>
+<script>
+const one=id=>document.getElementById(id);
+const albums='https://www.flickr.com/photos/psuengineering/';
+const me='https://www.me.psu.edu/commons/';
+const film='../../previews/films/Reber_Back_to_Class.mp4';
+const render=name=>'../../previews/'+name+'.png';
+const studio=name=>'../../assets/photographs/PSU_studio_'+name+'.jpg';
+const photos={
+ room119:[studio('09_IMG_1098'),'Workstations from the Room 119 doorway',albums+'35906598613/'],
+ sign119:[studio('12_IMG_1092'),'Room 119 sign',albums+'35906600173/'],
+ plaque119:[studio('13_IMG_1081'),'Mechanical Engineering Alumni Society plaque',albums+'35906603403/'],
+ sign120:[studio('10_IMG_1093'),'Room 120 sign and computers by the window',albums+'35906599113/'],
+ plaque120:[studio('11_IMG_1083'),'Nuclear Engineering Alumni Society plaque',albums+'35906601503/'],
+ lobby:['../../assets/facade/PSU_lobby.jpg','Stairs and handrails at the parking lot entrance',me+'Lobby.aspx'],
+ plan:['../../assets/facade/PSU_commons_plan.jpg','Floor plan of the entrance and both labs',me+'Explore.aspx']
+};
+const sources={
+ partition:['Glass partition and low entrance wall','Penn State Engineering',albums+'albums/72157687797916736'],
+ labs:['Glass lab doors, lights and workstation count','Penn State Mechanical Engineering',me+'Computer-labs.aspx'],
+ commons:['Open study area','Penn State Mechanical Engineering',me+'E-Knowledge-Commons.aspx'],
+ tables:['Computers on both sides of a Commons table','Penn State Engineering',albums+'37047912595/'],
+ study:['Group study room with glass walls','Penn State Engineering',albums+'36859798616/'],
+ columns:['Wood tables and columns in the Commons','Penn State Engineering',albums+'36927434591/'],
+ holgate:['Lecture in the open Commons','Penn State Engineering',albums+'40772418991/'],
+ front:['Lectern and projection screen in Room 135','Purdue ART · 2024 ANS Student Conference','https://engineering.purdue.edu/ARTH/post/ans-student-2024/'],
+ schedule:['Talk and location in the conference program','American Nuclear Society','https://www.ans.org/meetings/student2024/session/view-2441/'],
+ seats:['All 110 seats in Room 135','2024 ANS conference materials · p. 73','https://students.ans.org/wp-content/uploads/2024/04/2024PSU.pdf#page=73'],
+ hall:['Block wall in another Reber lobby','Michael Tauriello · Onward State','https://onwardstate.com/2021/03/18/photo-story-penn-state-building-interior-superlatives/'],
+ plan:['First-floor plan','Penn State Mechanical Engineering','https://www.me.psu.edu/assets/docs/Reber-Emergency-Evacuation-2019.pdf#page=15']
+};
+const pairs=[
+ {key:'119',tab:'Lab 119',place:'Lab 119 · Left of the parking lot entrance',
+  description:'An aisle runs along the right wall. Each tower sits to the right of a monitor, and low teal panels divide the rows. Penn State lists 32 workstations across both labs. The model places six on each side of a long table and four along the wall in each room. The layout and 27-inch screen size are estimates.',
+  photo:photos.room119,credit:'Penn State Engineering · 2017 ribbon cutting',
+  file:'11_Computer_Lab',caption:'Frame 330',time:13.71,other:['Workstation count',sources.labs[2]]},
+ {key:'120',tab:'Lab 120',place:'Lab 120 · Right of the parking lot entrance',
+  description:'The photo focuses on the Room 120 sign. Through the glass, the windows are on the right and the white equipment cabinet and recycling bin are on the left. At 10 seconds, the camera turns from the blue wall toward this door. At 11 seconds, the view cuts inside to the row of computers.',
+  photo:photos.sign120,credit:'Penn State Engineering · 2017 ribbon cutting',
+  file:'24_Lab120',caption:'Frame 265',time:11,other:['Dedication plaque',photos.plaque120[0]]},
+ {key:'119plate',tab:'119 sign',place:'Mechanical Engineering Alumni Society Computer Studio',
+  description:'The room number and the clear dedication plaque below it are mounted separately. The dark monitors, blue bin and cabinet against the wall helped establish the lab layout.',
+  photo:photos.sign119,credit:'Penn State Engineering · Room 119 entrance',
+  file:'29_Room119',caption:'Outside the glass partition',time:13.65,other:['Dedication plaque',photos.plaque119[0]]},
+ {key:'120plate',tab:'120 sign',place:'Nuclear Engineering Alumni Society Computer Studio',
+  description:'Photos from several angles show the room number, raised braille dots and gray panel below the glass. The door location follows the Penn State floor plan.',
+  photo:photos.sign120,credit:'Penn State Engineering · Room 120 entrance',
+  file:'30_Room120',caption:'Outside the glass partition',time:11.83,other:['Floor plan',photos.plan[0]]},
+ {key:'entry',tab:'Lobby',place:'Lobby facing the parking lot',
+  description:'The photo shows the FirstEnergy Foundation sign, stainless steel handrails and glass railing panels. The render uses a slightly wider field of view to include the entrance.',
+  photo:photos.lobby,credit:'Penn State Mechanical Engineering · Lobby',
+  file:'13_FirstEnergy',caption:'View from the stairs',time:9.32,other:['Opposite glass partition',sources.partition[2]]},
+ {key:'commons',tab:'Commons',place:'E-Knowledge Commons',
+  description:'The open study area has clusters of long tables, widely spaced computers and group study rooms. The two computer labs by the entrance are separate. The wider render approximates the view in the linked Penn State photo.',
+  alternate:['09_Tables','Study tables'],source:sources.commons,
+  file:'03_Commons',caption:'Frame 388',time:16.12,other:['Another view of the tables',sources.tables[2]]},
+ {key:'135',tab:'Room 135',place:'Room 135 from a student’s seat',
+  description:'The ANS conference schedule lists Room 135 for the talk shown in Purdue’s photo. The photo guided the design of the projection screen, sliding chalkboards, seat backs and wooden lectern. The instructor and the lesson on damped oscillations are fictional.',
+  alternate:['06_Fourth_row','Fourth row'],source:sources.front,
+  file:'28_Front',caption:'Simulated class · Approximate viewpoint',time:33.64,other:['Talk and location',sources.schedule[2]]},
+ {key:'hall',tab:'Hallway',place:'Hallway to Room 135',
+  description:'The linked photo shows a lobby on the other side of Reber. Its block walls, square floor tiles and door frames informed the hallway materials. The bend follows the floor plan. The positions of the drinking fountain, plant and bulletin board are estimates.',
+  alternate:['10_Lobby','Lobby stairs'],source:sources.hall,
+  file:'04_Hallway',caption:'Frame 495 · Approximate layout',time:20.58,other:['Penn State first-floor plan',sources.plan[2]]}
+];
+const nav=document.querySelector('nav'),local=new Map();
+let view;
+for(const {key,tab} of pairs){
+ const b=document.createElement('button');
+ b.textContent=tab;b.dataset.id=key;
+ b.onclick=()=>location.hash=key;nav.append(b);
+}
+function draw(){
+ view=pairs.find(v=>v.key===location.hash.slice(1))||pairs[0];
+ const {key,place,description,photo,credit,source,alternate,file,caption,time,other}=view;
+ const picked=local.get(key);
+ for(const b of nav.children)b.setAttribute('aria-current',String(key===b.dataset.id));
+ one('place').textContent=place;
+ one('explain').textContent=description;
+ one('credit').href=(photo||source)[2];
+ one('credit').textContent=photo?'Photo source ↗':source[1]+' · View photo ↗';
+ one('feature').classList.toggle('renderPair',!picked&&!photo);
+ one('photo').src=one('orig').href=picked||(photo?photo[0]:render(alternate[0]));
+ one('photo').alt=picked?'Your local reference image':photo?photo[1]:'Blender render · '+alternate[1];
+ one('shot').src=one('high').href=render(file);
+ one('shot').alt='Blender render of '+place;
+ one('refcap').textContent=picked?'Your reference image':photo?'Photo · '+credit:'Blender · '+alternate[1];
+ one('rendercap').textContent='Blender · '+caption;
+ one('other').textContent=other[0]+' ↗';one('other').href=other[1];
+ one('cinema').href=film+'#t='+time;one('cinema').textContent='Watch this part of the walk ↗';
+ one('reset').hidden=!picked;
+ one('status').textContent=picked?'Your image stays on this device. Reset this view or close the page to clear it.':
+   photo?'Compare your own image with the render. It stays on your device.':
+   'Both views are renders. Choose an image on this device to compare it with the second view. Your image stays local.';
+}
+function forget(key){
+ if(local.has(key)){URL.revokeObjectURL(local.get(key));local.delete(key)}
+}
+one('upload').onchange=async event=>{
+ const file=event.target.files[0],key=view.key;
+ if(!file)return;
+ event.target.value='';
+ const error='Choose a readable PNG, JPEG or WebP image.';
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)){one('status').textContent=error;return}
+ const url=URL.createObjectURL(file),img=new Image();img.src=url;
+ try{await img.decode()}catch{
+   URL.revokeObjectURL(url);if(view.key===key)one('status').textContent=error;return;
+ }
+ forget(key);local.set(key,url);
+ if(view.key===key)draw();
+};
+one('reset').onclick=()=>{forget(view.key);draw()};
+window.addEventListener('hashchange',draw);draw();
+for(const [photo,title,link] of Object.values(photos)){
+ const figure=document.createElement('figure');
+ figure.innerHTML='<a target="_blank" rel="noopener" href="'+photo+'"><img loading="lazy" alt="'+title+'" src="'+photo+'"></a><figcaption>'+title+'<a target="_blank" rel="noreferrer" href="'+link+'">Source ↗</a></figcaption>';
+ one('thumbs').append(figure);
+}
+for(const [title,credit,link] of Object.values(sources)){
+ const a=document.createElement('a'),span=document.createElement('span');
+ a.href=link;a.target='_blank';a.rel='noreferrer';
+ a.textContent=title+' ↗';span.textContent=credit;a.append(span);
+ one('references').append(a);
+}
+</script>
+</body></html>

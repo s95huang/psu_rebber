@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reber Building · Gallery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c131e;color:#f2f6fb;font:15px/1.5 system-ui,sans-serif}main{width:92%;max-width:1650px;margin:3.3vw auto 6vw}a{color:#b4deff;text-decoration:none}a:hover{text-decoration:underline}header,.links,figcaption,dialog div{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}.links{gap:1.4em}h1{font-size:clamp(26px,3.5vw,42px);font-weight:550;letter-spacing:-.04em;margin:0}small{color:#a4cde7;letter-spacing:.16em}h2{margin:2em 0 1em;font-size:18px;letter-spacing:.03em;font-weight:550;border-top:1px solid #304156;padding-top:20px}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:1.6vw}figure{margin:0}button{cursor:pointer;font:inherit;border:0;background:none;color:inherit;padding:0}figure button{display:block;width:100%;overflow:hidden;border-radius:5px}figure img{display:block;object-fit:cover;aspect-ratio:16/9;width:100%;transition:transform .25s}button:hover img{transform:scale(1.035)}figcaption{margin:9px 0 13px;font-size:14px;color:#d0deeb}em{color:#85c9f2;font-size:12px;font-style:normal;margin-right:10px}figcaption a{font-size:12px}dialog{padding:0;border:0;background:#0d1724;color:white;border-radius:7px;width:min(97vw,150vh)}dialog::backdrop{background:#01050be6}dialog img{width:100%;display:block;max-height:78vh;object-fit:contain}dialog div{padding:12px 18px}dialog button{font-size:21px;min-width:36px}#cap{flex-grow:1}dialog button:hover{color:#a4d5fc}
+</style>
+</head>
+<body><main>
+<header><div><small>UNIVERSITY PARK / BLENDER · 36 VIEWS</small><h1>Reber Building</h1></div>
+<div class="links"><a href="index.html">Home</a><a href="../../previews/films/Interior.mp4">Labs and lecture · 15 s ↗</a><a data-reference href="parking.html">Parking photos</a><a data-reference href="interior.html">Interior photos</a><a href="seasons.html">Day and night</a><a href="../../previews/films/Reber_Back_to_Class.mp4">Back to Class ↗</a><a href="../../previews/films/Reber_Four_Seasons.mp4">Four Seasons ↗</a></div></header>
+<h2>The walk to Reber 135</h2><section></section>
+<h2>Burrowes Road</h2><section></section>
+<h2>Six views of the parking entrance</h2><section></section>
+<h2>Four seasons by day</h2><section></section>
+<h2>Four seasons at night</h2><section></section>
+</main>
+<dialog><img id="full" alt=""><div><span id="cap"></span><a id="original" target="_blank">Full size ↗</a><button aria-label="Previous">←</button><button aria-label="Next">→</button><button aria-label="Close">×</button></div></dialog>
+<script>
+const files='Reber Entrance Commons Hallway Classroom Fourth_row Vibration Sunlight Tables Lobby Computer_Lab Parking FirstEnergy Burrowes West_door Spring Summer Fall Winter Spring_night Summer_night Fall_night Winter_night Lab120 Inside120 Inside119 Lecture Front Room119 Room120'.split(' ');
+const titles=[
+'Parking entrance','Glass doors','E-Knowledge Commons','Hallway to 135','Reber 135','Fourth row','Vibration lecture',
+'April sunlight','Study tables','Lobby stairs','Lab 119 entrance','Along the lot','FirstEnergy lobby','Burrowes Road',
+'West entrance','Spring','Summer','Fall','Winter','Spring at night','Summer at night','Fall at night','Winter at night',
+'Lab 120 entrance','Inside 120','Inside 119','At the projection screen','View from a seat','Room 119 sign','Room 120 sign',
+'By the doors','Window details','Across the lot','Toward the trees','Northeast corner','Aerial view'
+];
+const parking=['entrance','window','across','along','corner','aerial'];
+const order=[[1,12,2,13,10,24,25,30,11,26,29,3,9,4,5,6,7,27,28],[8,14,15],[33,34,31,32,35,36],[16,17,18,19],[20,21,22,23]];
+const dialog=document.querySelector('dialog'), controls=dialog.querySelectorAll('button'), sequence=order.flat();
+let cur=0;
+function url(n){if(n>30)return "../../previews/parking/"+parking[n-31]+".png";return "../../previews/"+String(n).padStart(2,'0')+'_'+files[n-1]+'.png'}
+function show(idx){
+cur=(idx+sequence.length)%sequence.length;const n=sequence[cur];
+document.querySelector('#full').alt=titles[n-1];
+document.querySelector('#full').src=document.querySelector('#original').href=url(n);
+document.querySelector('#cap').textContent=titles[n-1]+' '+(cur+1)+' / '+sequence.length;
+if(!dialog.open)dialog.showModal()
+}
+document.querySelectorAll('section').forEach((section,i)=>order[i].forEach(n=>{
+const fig=document.createElement('figure');
+fig.innerHTML='<button><img loading="lazy" src="'+url(n)+'" alt="'+titles[n-1]+'"></button><figcaption><span><em>'+String(n).padStart(2,'0')+'</em>'+titles[n-1]+'</span><a target="_blank" href="'+url(n)+'">Full size ↗</a></figcaption>';
+fig.querySelector('button').onclick=()=>show(sequence.indexOf(n));
+section.append(fig)
+}));
+controls[0].onclick=()=>show(cur-1);controls[1].onclick=()=>show(cur+1);controls[2].onclick=()=>dialog.close();
+document.onkeydown=e=>{if(dialog.open&&e.key==='ArrowLeft')show(cur-1);if(dialog.open&&e.key==='ArrowRight')show(cur+1)};
+</script></body></html>
